@@ -1,0 +1,52 @@
+<div class="flex items-center mt-5 p-2 transition-all" [class.justify-between]="!alternarIcon()"
+    [class.justify-center]="alternarIcon()">
+    @if (!alternarIcon()) {
+    <img src="img/logoLVL.svg" class="h-6" alt="Logo" />
+    }
+    <button mat-icon-button (click)="alternar.emit()">
+        <mat-icon class="hover:bg-blue-100 rounded-md">menu</mat-icon>
+    </button>
+</div>
+
+<ul class="p-2 pt-20 flex flex-col gap-2">
+    <h4 class="p-2 mb-2" [class.!text-center]="alternarIcon()">
+        {{ alternarIcon() ? '' : 'Menu' }}
+    </h4>
+    @for(item of items(); track item.label) {
+    <li>
+        <div class="flex items-center justify-between hover:bg-blue-100 rounded-md">
+
+            <a class="flex items-center gap-2 p-2 w-full" [routerLink]="item.path" routerLinkActive="active"
+                #rla="routerLinkActive" [ngClass]="{'text-blue-800 bg-blue-50': rla.isActive}"
+                [class.justify-center]="alternarIcon()">
+                <mat-icon>{{item.icon}}</mat-icon>
+                @if(!alternarIcon()) {
+                <span>{{item.label}}</span>
+                }
+            </a>
+
+            @if(item.children && !alternarIcon()) {
+            <button mat-icon-button (click)="alternarA(item); $event.stopPropagation()">
+                <mat-icon>
+                    {{ abrirAcordeon() === item.label ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+            </button>
+            }
+
+        </div>
+
+        @if(item.children && abrirAcordeon() === item.label) {
+        <ul class="ml-6 mt-1 flex flex-col gap-1">
+            @for(child of item.children; track child.label) {
+            <li>
+                <a [routerLink]="child.path" class="block p-2 rounded-md hover:bg-blue-100 text-sm"
+                    routerLinkActive="text-blue-800 bg-blue-50">
+                    {{child.label}}
+                </a>
+            </li>
+            }
+        </ul>
+        }
+    </li>
+    }
+</ul>
